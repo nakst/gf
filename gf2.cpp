@@ -776,7 +776,9 @@ void DebuggerGetStack() {
 		if (!position || position >= next) break;
 		StringFormat(entry.function, sizeof(entry.function), "%.*s", (int) (position - functionName), functionName);
 
-		const char *file = strstr(position, " at ");
+		const char *file = nullptr;
+		for (const char *s = strstr(position, " at "); s && s < next; s = strstr(s + 1, " at "))
+			file = s;
 
 		if (file && file < next) {
 			file += 4;
